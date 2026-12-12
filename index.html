@@ -483,7 +483,9 @@
 
     let saved = null;
     try { saved = localStorage.getItem('lang'); } catch (e) {}
-    setLang(I18N[saved] ? saved : 'ko');
+    // No saved choice: Korean if any preferred browser language is Korean, otherwise English
+    const prefersKo = (navigator.languages || [navigator.language || '']).some(l => l.toLowerCase().startsWith('ko'));
+    setLang(I18N[saved] ? saved : (prefersKo ? 'ko' : 'en'));
 
     // Trailer
     if (CONFIG.trailerYouTubeId) {
