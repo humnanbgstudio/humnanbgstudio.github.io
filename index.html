@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Top Goal — humnanbg studio</title>
-  <meta name="description" content="Top Goal — a free black-comedy open-world sandbox for PC &amp; Mac. Play Earl Dobbs, a 77-year-old retired site foreman, around Top Goal Park and the back alleys of Bell Street.">
+  <meta name="description" content="Top Goal — a free black-comedy open-world sandbox for PC &amp; Mac. Play Earl Dobbs, a 77-year-old retired site foreman, around Top Goal Park and the back alleys of Bell Street. Free demo out now; full release planned for February 2027.">
   <meta property="og:title" content="Top Goal">
   <meta property="og:description" content="A free black-comedy open-world life sim for PC & Mac.">
   <meta property="og:type" content="website">
@@ -87,6 +87,12 @@
       display: inline-block; font: 700 12px var(--mono); color: var(--red);
       border: 2px solid var(--red); padding: 2px 8px; transform: rotate(-3deg); margin-bottom: 20px;
     }
+    .status {
+      display: inline-flex; flex-wrap: wrap; gap: 6px 10px; align-items: center;
+      font: 600 13px var(--mono); color: var(--fg); margin: 0 0 18px;
+      padding: 6px 12px; border: 1px solid var(--amber); border-radius: 3px; background: rgba(255,178,46,.08);
+    }
+    .status b { color: var(--amber); }
     .dl { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn {
       display: inline-flex; flex-direction: column; min-width: 180px;
@@ -182,12 +188,13 @@
           <h1 class="title">TOP<br>GOAL</h1>
           <p class="tagline" data-i18n="hero.tagline">Seventy-seven, and still surviving.</p>
           <p class="intro" data-i18n="hero.intro">Play as <strong>Earl Dobbs</strong>, a 77-year-old retired site foreman, in a black-comedy open-world sandbox set around Top Goal Park and the back alleys of Bell Street. Eat, take your pills, make it to pension day, and handle the neighborhood with nothing but a cane. The complaints will follow you.</p>
+          <p class="status" data-i18n="hero.status"><b>DEMO</b> Test build out now · Full release planned for February 2027</p>
           <div class="dl">
             <a class="btn" id="dl-win" href="#" download>
-              <span data-i18n="hero.win">Download for Windows</span><small data-i18n="hero.free">FREE</small>
+              <span data-i18n="hero.win">Download for Windows</span><small data-i18n="hero.free">FREE DEMO</small>
             </a>
             <a class="btn ghost" id="dl-mac" href="#" download>
-              <span data-i18n="hero.mac">Download for Mac</span><small data-i18n="hero.free">FREE</small>
+              <span data-i18n="hero.mac">Download for Mac</span><small data-i18n="hero.free">FREE DEMO</small>
             </a>
           </div>
           <p class="note" data-i18n="hero.note">Free on PC / Mac · Please read the install guide below first.</p>
@@ -317,7 +324,7 @@
         'hero.badge': '민원 접수 완료',
         'hero.tagline': '일흔일곱, 오늘도 살아남는다.',
         'hero.intro': '전직 현장 반장 <strong>이덕배</strong>(77세)가 되어 톱골공원과 종거리 뒷골목을 누비는 블랙코미디 오픈월드 샌드박스. 끼니와 약을 챙기고, 연금날까지 버티고, 지팡이 하나로 동네 소동을 헤쳐 나가세요. 쌓인 민원은 끝까지 쫓아옵니다.',
-        'hero.win': 'Windows 다운로드', 'hero.mac': 'Mac 다운로드', 'hero.free': '무료 · FREE',
+        'hero.win': 'Windows 다운로드', 'hero.mac': 'Mac 다운로드', 'hero.free': '무료 데모', 'hero.status': '<b>DEMO</b> 지금은 데모(테스트) 버전 · 정식 출시 2027년 2월 예정',
         'hero.soon': '준비 중',
         'hero.note': 'PC / Mac 무료 배포 · 설치 전 아래 실행 안내를 꼭 읽어 주세요.',
         'hero.trailer': '트레일러 준비 중',
@@ -355,7 +362,7 @@
         'hero.badge': 'COMPLAINT FILED',
         'hero.tagline': 'Seventy-seven, and still surviving.',
         'hero.intro': 'Play as <strong>Earl Dobbs</strong>, a 77-year-old retired site foreman, in a black-comedy open-world sandbox set around Top Goal Park and the back alleys of Bell Street. Eat, take your pills, make it to pension day, and handle the neighborhood with nothing but a cane. The complaints will follow you.',
-        'hero.win': 'Download for Windows', 'hero.mac': 'Download for Mac', 'hero.free': 'FREE',
+        'hero.win': 'Download for Windows', 'hero.mac': 'Download for Mac', 'hero.free': 'FREE DEMO', 'hero.status': '<b>DEMO</b> Test build out now · Full release planned for February 2027',
         'hero.soon': 'Coming soon',
         'hero.note': 'Free on PC / Mac · Please read the install guide below first.',
         'hero.trailer': 'TRAILER COMING SOON',
