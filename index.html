@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -373,7 +373,7 @@
 
     let saved = null;
     try { saved = localStorage.getItem('lang'); } catch (e) {}
-    setLang(I18N[saved] ? saved : (navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en');
+    setLang(I18N[saved] ? saved : 'ko');
 
     // Trailer
     if (CONFIG.trailerYouTubeId) {
