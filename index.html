@@ -199,10 +199,10 @@
           <p class="intro" data-i18n="hero.intro">Play as <strong>Earl Dobbs</strong>, a 77-year-old retired site foreman, in a black-comedy open-world sandbox set around Top Goal Park and the back alleys of Bell Street. Eat, take your pills, make it to pension day, and handle the neighborhood with nothing but a cane. The complaints will follow you.</p>
           <p class="status" data-i18n="hero.status"><b>DEMO</b> Test build out now · Full release planned for February 2027</p>
           <div class="dl">
-            <a class="btn" id="dl-win" href="#" download>
+            <a class="btn" id="dl-win" href="#" target="_blank" rel="noopener">
               <span data-i18n="hero.win">Download for Windows</span><small data-i18n="hero.free">FREE DEMO</small>
             </a>
-            <a class="btn ghost" id="dl-mac" href="#" download>
+            <a class="btn ghost" id="dl-mac" href="#" target="_blank" rel="noopener">
               <span data-i18n="hero.mac">Download for Mac</span><small data-i18n="hero.free">FREE DEMO</small>
             </a>
           </div>
@@ -330,8 +330,17 @@
   <script>
     // ===== Settings: fill these in when ready =====
     const CONFIG = {
-      downloadWin: '',      // e.g. 'https://github.com/humnanbgstudio/top-goal/releases/latest/download/TopGoal-Windows.zip'
-      downloadMac: '',      // e.g. 'https://github.com/humnanbgstudio/top-goal/releases/latest/download/TopGoal-Mac.zip'
+      // Download links per language (the button follows the KR / EN toggle). Leave '' to show "coming soon"
+      downloads: {
+        win: {
+          ko: 'https://drive.google.com/file/d/1I6xvZXcZflD9YUmJwgM4apQSY2k2_rXu/view?usp=drive_link',
+          en: 'https://drive.google.com/file/d/1GIWZ-iRbwmgPQE5hgAxqHzile24VgYAw/view?usp=drive_link'
+        },
+        mac: {
+          ko: 'https://drive.google.com/file/d/10k29a6BsiIYhRPTwPgjZV7_0HlegFYjF/view?usp=drive_link',
+          en: 'https://drive.google.com/file/d/1XLUNEi5mZYdgRFssg07gDQF-W0Vmuofx/view?usp=drive_link'
+        }
+      },
       trailerYouTubeId: '', // e.g. 'dQw4w9WgXcQ' (the part after watch?v=)
       version: '',          // e.g. '0.9.0' — shown under the download buttons
       sizeWin: '',          // e.g. '420 MB'
@@ -459,7 +468,7 @@
       document.querySelectorAll('.lang button').forEach(b =>
         b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
       // Download buttons: show "coming soon" until URLs are set
-      [['dl-win', CONFIG.downloadWin], ['dl-mac', CONFIG.downloadMac]].forEach(([id, url]) => {
+      [['dl-win', CONFIG.downloads.win[lang]], ['dl-mac', CONFIG.downloads.mac[lang]]].forEach(([id, url]) => {
         const a = document.getElementById(id);
         if (url) {
           a.href = url; a.removeAttribute('aria-disabled');
