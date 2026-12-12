@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>humnanbg studio</title>
+  <meta name="description" content="humnanbg studio — homepage">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/">humnanbg studio</a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>We make things<br>worth looking at.</h1>
+      <p class="lede">A one-line description of what the studio does goes here.</p>
+    </section>
+
+    <section id="work">
+      <h2>Work</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="thumb"></div>
+          <h3>Project one</h3>
+          <p>Short description of the project.</p>
+        </article>
+        <article class="card">
+          <div class="thumb"></div>
+          <h3>Project two</h3>
+          <p>Short description of the project.</p>
+        </article>
+        <article class="card">
+          <div class="thumb"></div>
+          <h3>Project three</h3>
+          <p>Short description of the project.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <p>A few sentences about the studio: who you are, what you care about, and the kind of work you take on.</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Say hello at <a href="mailto:hello@example.com">hello@example.com</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> humnanbg studio</p>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
