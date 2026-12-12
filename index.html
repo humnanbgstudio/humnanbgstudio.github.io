@@ -145,6 +145,12 @@
     .legal .card h3 { font-size: 1rem; }
     .legal .card p { font-size: 14px; }
 
+    .contact { text-align: center; }
+    .contact h2 { margin-bottom: 16px; }
+    .contact .intro { margin: 0 auto 28px; }
+    .contact .dl { justify-content: center; }
+    .contact .btn { min-width: 0; flex-direction: row; gap: 8px; align-items: center; cursor: pointer; font-size: 15px; font-family: inherit; }
+    .contact .addr { font: 14px var(--mono); color: var(--muted); margin-top: 16px; min-height: 1.5em; }
     footer { padding: 40px 0 56px; color: var(--muted); font: 13px var(--mono); }
     footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
   </style>
@@ -157,6 +163,7 @@
         <a href="#features" data-i18n="nav.features">Features</a>
         <a href="#gallery" data-i18n="nav.gallery">Screenshots</a>
         <a href="#install" data-i18n="nav.install">How to Run</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
         <a href="#legal" data-i18n="nav.legal">Legal</a>
       </nav>
       <div class="lang" role="group" aria-label="Language">
@@ -252,6 +259,20 @@
       </div>
     </section>
 
+    <!-- Contact (address is assembled in JS to reduce spam) -->
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <p class="eyebrow" data-i18n="contact.eyebrow">Contact</p>
+        <h2 data-i18n="contact.title">Bugs, feedback, or just a hello</h2>
+        <p class="intro" data-i18n="contact.d">Found a bug or want to share how your playthrough went? Send an email. For bug reports, please include your OS (Windows / Mac), what happened, and a screenshot if you can.</p>
+        <div class="dl">
+          <a class="btn" id="mail-btn" href="#contact">✉️ <span data-i18n="contact.mail">Send an email</span></a>
+          <button type="button" class="btn ghost" id="copy-btn">📋 <span data-i18n="contact.copy">Copy address</span></button>
+        </div>
+        <p class="addr" id="mail-addr" aria-live="polite"></p>
+      </div>
+    </section>
+
     <!-- ⑤ Legal -->
     <section id="legal">
       <div class="wrap">
@@ -289,7 +310,7 @@
 
     const I18N = {
       ko: {
-        'nav.features': '특징', 'nav.gallery': '스크린샷', 'nav.install': '설치 안내', 'nav.legal': '저작권',
+        'nav.features': '특징', 'nav.gallery': '스크린샷', 'nav.install': '설치 안내', 'nav.legal': '저작권', 'nav.contact': '문의',
         'hero.badge': '민원 접수 완료',
         'hero.tagline': '일흔일곱, 오늘도 살아남는다.',
         'hero.intro': '전직 현장 반장 <strong>이덕배</strong>(77세)가 되어 톱골공원과 종거리 뒷골목을 누비는 블랙코미디 오픈월드 샌드박스. 끼니와 약을 챙기고, 연금날까지 버티고, 지팡이 하나로 동네 소동을 헤쳐 나가세요. 쌓인 민원은 끝까지 쫓아옵니다.',
@@ -319,11 +340,15 @@
         'l2.t': '음악 및 에셋 라이선스', 'l2.d': '배경음악(BGM)은 Suno Pro 플랜으로 제작되었으며 해당 플랜의 상업적 이용 권한에 따라 사용됩니다. 일부 그래픽·효과음은 CC0(퍼블릭 도메인) 에셋이며, 출처는 게임에 포함된 크레딧에서 확인할 수 있습니다.',
         'l3.t': '면책 조항', 'l3.d': '이 게임은 허구의 창작물입니다. 등장하는 인물, 단체, 장소, 사건은 모두 가상이며 실제와 유사하더라도 우연의 일치입니다. 특정 인물·집단·지역을 비하하거나 실제 사건을 묘사할 의도가 없습니다.',
         'footer.free': '무료 인디 게임 · PC / Mac',
+        'contact.eyebrow': 'Contact', 'contact.title': '버그 제보 · 의견 · 응원',
+        'contact.d': '버그를 발견했거나 플레이 후기를 들려주고 싶다면 메일을 보내 주세요. 버그 제보에는 OS(Windows / Mac), 어떤 상황에서 생겼는지, 가능하면 스크린샷을 함께 보내 주시면 큰 도움이 됩니다.',
+        'contact.mail': '메일 보내기', 'contact.copy': '주소 복사', 'contact.copied': '복사했습니다',
+        'contact.subject': '[Top Goal] 문의',
         'l4.t': '개인정보',
         'l4.d': '게임은 개인정보를 수집하지 않으며 인터넷 연결 없이 동작합니다. 저장 파일은 내 컴퓨터에만 남습니다.'
       },
       en: {
-        'nav.features': 'Features', 'nav.gallery': 'Screenshots', 'nav.install': 'How to Run', 'nav.legal': 'Legal',
+        'nav.features': 'Features', 'nav.gallery': 'Screenshots', 'nav.install': 'How to Run', 'nav.legal': 'Legal', 'nav.contact': 'Contact',
         'hero.badge': 'COMPLAINT FILED',
         'hero.tagline': 'Seventy-seven, and still surviving.',
         'hero.intro': 'Play as <strong>Earl Dobbs</strong>, a 77-year-old retired site foreman, in a black-comedy open-world sandbox set around Top Goal Park and the back alleys of Bell Street. Eat, take your pills, make it to pension day, and handle the neighborhood with nothing but a cane. The complaints will follow you.',
@@ -353,11 +378,16 @@
         'l2.t': 'Music & asset licenses', 'l2.d': 'Background music was created with Suno on a Pro plan and is used under that plan’s commercial-use rights. Some graphics and sound effects are CC0 (public domain) assets; sources are listed in the in-game credits.',
         'l3.t': 'Disclaimer', 'l3.d': 'This game is a work of fiction. All characters, organizations, places and events are fictional, and any resemblance to real ones is coincidental. It is not intended to demean any person, group or place, or to depict real events.',
         'footer.free': 'Free indie game · PC / Mac',
+        'contact.eyebrow': 'Contact', 'contact.title': 'Bugs, feedback, or just a hello',
+        'contact.d': 'Found a bug or want to share how your playthrough went? Send an email. For bug reports, please include your OS (Windows / Mac), what happened, and a screenshot if you can.',
+        'contact.mail': 'Send an email', 'contact.copy': 'Copy address', 'contact.copied': 'Copied',
+        'contact.subject': '[Top Goal] Feedback',
         'l4.t': 'Privacy',
         'l4.d': 'The game collects no personal data and works without an internet connection. Save files stay on your computer.'
       }
     };
 
+    const MAIL = ['humnanbgstudio', 'gmail.com'].join('@');
     const html = document.documentElement;
 
     function setLang(lang) {
@@ -384,6 +414,8 @@
         const img = f.querySelector('img'), cap = f.querySelector('figcaption');
         if (img && cap) img.alt = cap.textContent;
       });
+      document.getElementById('mail-btn').href =
+        'mailto:' + MAIL + '?subject=' + encodeURIComponent(dict['contact.subject']);
       try { localStorage.setItem('lang', lang); } catch (e) {}
     }
 
@@ -411,6 +443,16 @@
       };
       if (img.complete && img.naturalWidth === 0) fallback();
       else img.addEventListener('error', fallback);
+    });
+
+    document.getElementById('mail-addr').textContent = MAIL;
+    document.getElementById('copy-btn').addEventListener('click', async () => {
+      const out = document.getElementById('mail-addr');
+      try {
+        await navigator.clipboard.writeText(MAIL);
+        out.textContent = MAIL + '  ✓ ' + I18N[html.lang]['contact.copied'];
+        setTimeout(() => { out.textContent = MAIL; }, 2000);
+      } catch (e) { out.textContent = MAIL; }
     });
 
     document.getElementById('year').textContent = new Date().getFullYear();
