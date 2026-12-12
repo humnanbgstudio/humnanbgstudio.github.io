@@ -3,62 +3,398 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>humnanbg studio</title>
-  <meta name="description" content="humnanbg studio — homepage">
-  <link rel="stylesheet" href="style.css">
+  <title>Top Goal — humnanbg studio</title>
+  <meta name="description" content="Top Goal — a free black-comedy open-world life sim for PC & Mac. Survive the city as Earl Dobbs, a 77-year-old retired civil-works foreman.">
+  <meta property="og:title" content="Top Goal">
+  <meta property="og:description" content="A free black-comedy open-world life sim for PC & Mac.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://humnanbgstudio.github.io/">
+  <meta property="og:image" content="./assets/og-image.png">
+  <style>
+    :root {
+      --bg: #0e0d0b;
+      --bg2: #17150f;
+      --card: #1d1a13;
+      --fg: #ece4d0;
+      --muted: #9c937e;
+      --line: #322d22;
+      --amber: #ffb22e;
+      --red: #e2483a;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 16px/1.7 var(--sans);
+      word-break: keep-all;
+    }
+    /* CRT scanlines */
+    body::after {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 100;
+      background: repeating-linear-gradient(to bottom, rgba(0,0,0,.18) 0 1px, transparent 1px 3px);
+    }
+    a { color: var(--amber); }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(14,13,11,.92); backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+    }
+    header .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+    .logo { font: 700 18px var(--mono); color: var(--amber); text-decoration: none; letter-spacing: .08em; }
+    nav { display: flex; gap: 20px; margin-left: auto; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    nav a:hover { color: var(--fg); }
+    .lang { display: flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+    .lang button {
+      font: 600 12px var(--mono); padding: 6px 10px; border: 0; cursor: pointer;
+      background: transparent; color: var(--muted);
+    }
+    .lang button[aria-pressed="true"] { background: var(--amber); color: #111; }
+    @media (max-width: 760px) { nav { display: none; } .lang { margin-left: auto; } }
+
+    /* Sections */
+    section { padding: 88px 0; border-bottom: 1px solid var(--line); }
+    .eyebrow { font: 600 12px var(--mono); letter-spacing: .2em; color: var(--amber); text-transform: uppercase; margin: 0 0 12px; }
+    h2 { font-size: clamp(1.6rem, 3.5vw, 2.3rem); line-height: 1.25; margin: 0 0 40px; letter-spacing: -.01em; }
+
+    /* Hero */
+    .hero { padding: 72px 0 96px; background: radial-gradient(ellipse at 70% 0%, #2a210f 0%, transparent 60%); }
+    .hero .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; }
+    @media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; } }
+    .title {
+      font: 800 clamp(3.2rem, 9vw, 6rem)/0.95 var(--mono); margin: 0 0 20px;
+      color: var(--amber); letter-spacing: -.02em;
+      text-shadow: 0 0 24px rgba(255,178,46,.35), 4px 4px 0 #5a3a00;
+    }
+    .tagline { font-size: 1.2rem; margin: 0 0 12px; font-weight: 600; }
+    .intro { color: var(--muted); margin: 0 0 32px; max-width: 46ch; }
+    .badge {
+      display: inline-block; font: 700 12px var(--mono); color: var(--red);
+      border: 2px solid var(--red); padding: 2px 8px; transform: rotate(-3deg); margin-bottom: 20px;
+    }
+    .dl { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; flex-direction: column; min-width: 180px;
+      padding: 12px 20px; border-radius: 4px; text-decoration: none;
+      background: var(--amber); color: #111; font-weight: 700; border: 2px solid var(--amber);
+      box-shadow: 4px 4px 0 #5a3a00; transition: transform .1s, box-shadow .1s;
+    }
+    .btn small { font: 500 12px var(--mono); opacity: .75; }
+    .btn:hover { transform: translate(2px,2px); box-shadow: 2px 2px 0 #5a3a00; }
+    .btn.ghost { background: transparent; color: var(--amber); }
+    .btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+    .note { font: 12px var(--mono); color: var(--muted); margin-top: 14px; }
+
+    .frame {
+      aspect-ratio: 16/9; background: #000; border: 2px solid var(--line); border-radius: 6px;
+      position: relative; overflow: hidden; box-shadow: 0 0 0 6px var(--bg2), 0 20px 60px rgba(0,0,0,.5);
+    }
+    .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .placeholder {
+      position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
+      font: 600 13px var(--mono); color: var(--muted); letter-spacing: .1em;
+      background: repeating-linear-gradient(45deg, #15130e 0 12px, #1a1711 12px 24px);
+    }
+    .placeholder b { display: block; font-size: 40px; color: var(--amber); margin-bottom: 6px; }
+
+    /* World strip */
+    .places { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .places span { font: 12px var(--mono); padding: 4px 10px; border: 1px dashed var(--line); color: var(--muted); border-radius: 3px; }
+
+    /* Features */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 28px 24px; }
+    .card .icon { font-size: 28px; margin-bottom: 14px; }
+    .card h3 { margin: 0 0 8px; font-size: 1.1rem; color: var(--amber); }
+    .card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    /* Gallery */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+    .shot { margin: 0; }
+    .shot .frame { box-shadow: none; border-width: 1px; }
+    .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .shot figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+    /* Install */
+    .install { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 760px) { .install { grid-template-columns: 1fr; } }
+    .install .card h3 { font-family: var(--mono); }
+    .install ol { margin: 0; padding-left: 20px; color: var(--fg); font-size: 15px; }
+    .install li { margin-bottom: 8px; }
+    .install li::marker { color: var(--amber); font-family: var(--mono); }
+    .warn { margin-top: 16px; padding: 12px 14px; border-left: 3px solid var(--red); background: #241410; font-size: 14px; color: var(--fg); }
+    code { font: 13px var(--mono); background: #000; padding: 1px 6px; border-radius: 3px; color: var(--amber); }
+
+    /* Legal */
+    .legal { display: grid; gap: 16px; }
+    .legal .card h3 { font-size: 1rem; }
+    .legal .card p { font-size: 14px; }
+
+    footer { padding: 40px 0 56px; color: var(--muted); font: 13px var(--mono); }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  </style>
 </head>
 <body>
-  <header class="site-header">
-    <a class="logo" href="/">humnanbg studio</a>
-    <nav>
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
+  <header>
+    <div class="wrap">
+      <a class="logo" href="#top">TOP GOAL</a>
+      <nav>
+        <a href="#features" data-i18n="nav.features"></a>
+        <a href="#gallery" data-i18n="nav.gallery"></a>
+        <a href="#install" data-i18n="nav.install"></a>
+        <a href="#legal" data-i18n="nav.legal"></a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="ko" aria-pressed="false">KR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
   </header>
 
-  <main>
+  <main id="top">
+    <!-- ① Hero -->
     <section class="hero">
-      <h1>We make things<br>worth looking at.</h1>
-      <p class="lede">A one-line description of what the studio does goes here.</p>
-    </section>
-
-    <section id="work">
-      <h2>Work</h2>
-      <div class="grid">
-        <article class="card">
-          <div class="thumb"></div>
-          <h3>Project one</h3>
-          <p>Short description of the project.</p>
-        </article>
-        <article class="card">
-          <div class="thumb"></div>
-          <h3>Project two</h3>
-          <p>Short description of the project.</p>
-        </article>
-        <article class="card">
-          <div class="thumb"></div>
-          <h3>Project three</h3>
-          <p>Short description of the project.</p>
-        </article>
+      <div class="wrap">
+        <div>
+          <div class="badge" data-i18n="hero.badge"></div>
+          <h1 class="title">TOP<br>GOAL</h1>
+          <p class="tagline" data-i18n="hero.tagline"></p>
+          <p class="intro" data-i18n="hero.intro"></p>
+          <div class="dl">
+            <a class="btn" id="dl-win" href="#" download>
+              <span data-i18n="hero.win"></span><small data-i18n="hero.free"></small>
+            </a>
+            <a class="btn ghost" id="dl-mac" href="#" download>
+              <span data-i18n="hero.mac"></span><small data-i18n="hero.free"></small>
+            </a>
+          </div>
+          <p class="note" data-i18n="hero.note"></p>
+          <div class="places">
+            <span data-i18n="place.pagoda"></span>
+            <span data-i18n="place.bell"></span>
+            <span data-i18n="place.gate"></span>
+            <span data-i18n="place.creek"></span>
+          </div>
+        </div>
+        <div class="frame" id="trailer">
+          <div class="placeholder"><div><b>▶</b><span data-i18n="hero.trailer"></span></div></div>
+        </div>
       </div>
     </section>
 
-    <section id="about">
-      <h2>About</h2>
-      <p>A few sentences about the studio: who you are, what you care about, and the kind of work you take on.</p>
+    <!-- ② Features -->
+    <section id="features">
+      <div class="wrap">
+        <p class="eyebrow" data-i18n="features.eyebrow"></p>
+        <h2 data-i18n="features.title"></h2>
+        <div class="cards">
+          <article class="card"><div class="icon">🍚</div><h3 data-i18n="f1.t"></h3><p data-i18n="f1.d"></p></article>
+          <article class="card"><div class="icon">📋</div><h3 data-i18n="f2.t"></h3><p data-i18n="f2.d"></p></article>
+          <article class="card"><div class="icon">👥</div><h3 data-i18n="f3.t"></h3><p data-i18n="f3.d"></p></article>
+          <article class="card"><div class="icon">📱</div><h3 data-i18n="f4.t"></h3><p data-i18n="f4.d"></p></article>
+        </div>
+      </div>
     </section>
 
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>Say hello at <a href="mailto:hello@example.com">hello@example.com</a></p>
+    <!-- ③ Gallery: drop images into ./assets/ with these names -->
+    <section id="gallery">
+      <div class="wrap">
+        <p class="eyebrow" data-i18n="gallery.eyebrow"></p>
+        <h2 data-i18n="gallery.title"></h2>
+        <div class="gallery">
+          <figure class="shot"><div class="frame"><img src="./assets/screenshot-1.png" alt=""></div><figcaption data-i18n="g1"></figcaption></figure>
+          <figure class="shot"><div class="frame"><img src="./assets/screenshot-2.png" alt=""></div><figcaption data-i18n="g2"></figcaption></figure>
+          <figure class="shot"><div class="frame"><img src="./assets/screenshot-3.png" alt=""></div><figcaption data-i18n="g3"></figcaption></figure>
+          <figure class="shot"><div class="frame"><img src="./assets/screenshot-4.png" alt=""></div><figcaption data-i18n="g4"></figcaption></figure>
+          <figure class="shot"><div class="frame"><img src="./assets/screenshot-5.png" alt=""></div><figcaption data-i18n="g5"></figcaption></figure>
+          <figure class="shot"><div class="frame"><img src="./assets/screenshot-6.png" alt=""></div><figcaption data-i18n="g6"></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ④ Install -->
+    <section id="install">
+      <div class="wrap">
+        <p class="eyebrow" data-i18n="install.eyebrow"></p>
+        <h2 data-i18n="install.title"></h2>
+        <div class="install">
+          <div class="card">
+            <h3>WINDOWS</h3>
+            <ol>
+              <li data-i18n="win.1"></li>
+              <li data-i18n="win.2"></li>
+              <li data-i18n="win.3"></li>
+            </ol>
+            <div class="warn" data-i18n="win.warn"></div>
+          </div>
+          <div class="card">
+            <h3>macOS</h3>
+            <ol>
+              <li data-i18n="mac.1"></li>
+              <li data-i18n="mac.2"></li>
+              <li data-i18n="mac.3"></li>
+            </ol>
+            <div class="warn" data-i18n="mac.warn"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑤ Legal -->
+    <section id="legal">
+      <div class="wrap">
+        <p class="eyebrow" data-i18n="legal.eyebrow"></p>
+        <h2 data-i18n="legal.title"></h2>
+        <div class="legal">
+          <div class="card"><h3 data-i18n="l1.t"></h3><p data-i18n="l1.d"></p></div>
+          <div class="card"><h3 data-i18n="l2.t"></h3><p data-i18n="l2.d"></p></div>
+          <div class="card"><h3 data-i18n="l3.t"></h3><p data-i18n="l3.d"></p></div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <p>&copy; <span id="year"></span> humnanbg studio</p>
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year"></span> humnanbg studio</span>
+      <span data-i18n="footer.free"></span>
+    </div>
   </footer>
 
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <noscript><p style="text-align:center">Please enable JavaScript to view this page.</p></noscript>
+
+  <script>
+    // ===== Settings: fill these in when ready =====
+    const CONFIG = {
+      downloadWin: '',      // e.g. 'https://github.com/humnanbgstudio/top-goal/releases/latest/download/TopGoal-Windows.zip'
+      downloadMac: '',      // e.g. 'https://github.com/humnanbgstudio/top-goal/releases/latest/download/TopGoal-Mac.zip'
+      trailerYouTubeId: ''  // e.g. 'dQw4w9WgXcQ' (the part after watch?v=)
+    };
+
+    const I18N = {
+      ko: {
+        'nav.features': '특징', 'nav.gallery': '스크린샷', 'nav.install': '설치 안내', 'nav.legal': '저작권',
+        'hero.badge': '민원 접수 완료',
+        'hero.tagline': '일흔일곱, 오늘도 살아남는다.',
+        'hero.intro': '전직 토목 반장 <strong>얼 돕스</strong>(77세)가 되어 도시 한복판을 버텨 내는 블랙코미디 오픈월드 생활 시뮬레이션. 끼니를 챙기고, 약을 먹고, 폐지를 줍고, 쏟아지는 민원을 피해 다니세요.',
+        'hero.win': 'Windows 다운로드', 'hero.mac': 'Mac 다운로드', 'hero.free': '무료 · FREE',
+        'hero.soon': '준비 중',
+        'hero.note': 'PC / Mac 무료 배포 · 설치 전 아래 실행 안내를 꼭 읽어 주세요.',
+        'hero.trailer': '트레일러 준비 중',
+        'place.pagoda': '📍 파고다 광장', 'place.bell': '📍 종소리 거리', 'place.gate': '📍 대문 광장', 'place.creek': '📍 칠번천 다리',
+        'features.eyebrow': 'Core Systems', 'features.title': '하루하루가 퀘스트다',
+        'f1.t': '생존', 'f1.d': '식사, 약 복용, 폐지 수집, 고시원 월세까지. 배고픔과 건강, 주머니 사정을 동시에 관리해야 합니다.',
+        'f2.t': '민원 추격 시스템', 'f2.d': '당신의 행동 하나하나가 누군가의 민원이 됩니다. 쌓인 민원은 끈질긴 추격으로 돌아옵니다.',
+        'f3.t': 'NPC 100명 & 숨은 미션', 'f3.d': '저마다 사연과 일과를 가진 100명의 주민. 말을 걸고, 도와주고, 숨겨진 미션을 찾아보세요.',
+        'f4.t': '스마트폰 라이브 & 일과', 'f4.d': '스마트폰으로 일상을 라이브 방송하고 하루 일과를 계획하세요. 시청자 반응은 예측 불가.',
+        'gallery.eyebrow': 'Screenshots', 'gallery.title': '도시의 하루',
+        'g1': '파고다 광장의 아침', 'g2': '고시원 생활', 'g3': '종소리 거리에서 폐지 줍기',
+        'g4': '민원 추격전', 'g5': '스마트폰 라이브 방송', 'g6': '가상 신문 기사',
+        'install.eyebrow': 'How to Run', 'install.title': '설치 및 실행 안내',
+        'win.1': '다운로드한 <code>.zip</code> 파일을 원하는 폴더에 압축 해제합니다.',
+        'win.2': '압축을 푼 폴더 안의 <code>TopGoal.exe</code>를 실행합니다.',
+        'win.3': '별도 설치 과정은 없습니다. 삭제는 폴더째 지우면 됩니다.',
+        'win.warn': '⚠️ “Windows의 PC 보호” 창이 뜨면 <strong>추가 정보 → 실행</strong>을 누르세요. 코드 서명이 없는 인디 게임이라 표시되는 경고입니다.',
+        'mac.1': '다운로드한 <code>.zip</code> 파일을 더블클릭해 압축을 풉니다.',
+        'mac.2': '<code>Top Goal.app</code>을 <strong>응용 프로그램</strong> 폴더로 옮깁니다.',
+        'mac.3': '앱을 실행합니다.',
+        'mac.warn': '⚠️ “확인되지 않은 개발자” 경고가 뜨면 <strong>시스템 설정 → 개인정보 보호 및 보안</strong> 하단의 <strong>그래도 열기</strong>를 누른 뒤 다시 실행하세요.',
+        'legal.eyebrow': 'Legal', 'legal.title': '저작권 · 라이선스 · 면책',
+        'l1.t': '저작권', 'l1.d': 'Top Goal의 스토리, 캐릭터, 그래픽, 코드 등 원작 콘텐츠의 저작권은 humnanbg studio에 있습니다. 게임은 무료로 다운로드·플레이할 수 있으나, 허가 없는 재배포·수정·상업적 이용은 금지됩니다.',
+        'l2.t': '음악 및 에셋 라이선스', 'l2.d': '배경음악(BGM)은 Suno Pro 플랜으로 제작되었으며 해당 플랜의 상업적 이용 권한에 따라 사용됩니다. 일부 그래픽·효과음은 CC0(퍼블릭 도메인) 에셋이며, 출처는 게임에 포함된 크레딧에서 확인할 수 있습니다.',
+        'l3.t': '면책 조항', 'l3.d': '이 게임은 허구의 창작물입니다. 등장하는 인물, 단체, 장소, 사건은 모두 가상이며 실제와 유사하더라도 우연의 일치입니다. 특정 인물·집단·지역을 비하하거나 실제 사건을 묘사할 의도가 없습니다.',
+        'footer.free': '무료 인디 게임 · PC / Mac'
+      },
+      en: {
+        'nav.features': 'Features', 'nav.gallery': 'Screenshots', 'nav.install': 'How to Run', 'nav.legal': 'Legal',
+        'hero.badge': 'COMPLAINT FILED',
+        'hero.tagline': 'Seventy-seven, and still surviving.',
+        'hero.intro': 'Play as <strong>Earl Dobbs</strong>, a 77-year-old retired civil-works foreman, in a black-comedy open-world life sim. Grab a meal, take your pills, collect scrap paper, and stay one step ahead of the complaints piling up against you.',
+        'hero.win': 'Download for Windows', 'hero.mac': 'Download for Mac', 'hero.free': 'FREE',
+        'hero.soon': 'Coming soon',
+        'hero.note': 'Free on PC / Mac · Please read the install guide below first.',
+        'hero.trailer': 'TRAILER COMING SOON',
+        'place.pagoda': '📍 Pagoda Square', 'place.bell': '📍 Bell Street', 'place.gate': '📍 Grand Gate Plaza', 'place.creek': '📍 7th Creek Bridge',
+        'features.eyebrow': 'Core Systems', 'features.title': 'Every day is a quest',
+        'f1.t': 'Survival', 'f1.d': 'Meals, medication, scrap-paper runs and rent for a closet-sized rooming-house cell. Keep your hunger, health and wallet in check, all at once.',
+        'f2.t': 'Civil Complaint Chase', 'f2.d': 'Everything you do can become someone’s complaint. Let them pile up and the city comes after you, relentlessly.',
+        'f3.t': '100 NPCs & Hidden Missions', 'f3.d': '100 residents, each with a story and a daily routine. Talk, help out, and uncover the missions they’re hiding.',
+        'f4.t': 'Smartphone Live & Routine', 'f4.d': 'Livestream your day from your smartphone and plan your daily routine. How the viewers react is anyone’s guess.',
+        'gallery.eyebrow': 'Screenshots', 'gallery.title': 'A day in the city',
+        'g1': 'Morning at Pagoda Square', 'g2': 'Rooming-house life', 'g3': 'Scrap run on Bell Street',
+        'g4': 'The complaint chase', 'g5': 'Going live', 'g6': 'A (fictional) newspaper story',
+        'install.eyebrow': 'How to Run', 'install.title': 'Install & run',
+        'win.1': 'Extract the downloaded <code>.zip</code> to any folder.',
+        'win.2': 'Run <code>TopGoal.exe</code> inside the extracted folder.',
+        'win.3': 'No installer needed. To uninstall, just delete the folder.',
+        'win.warn': '⚠️ If “Windows protected your PC” appears, click <strong>More info → Run anyway</strong>. This shows because the indie build isn’t code-signed.',
+        'mac.1': 'Double-click the downloaded <code>.zip</code> to extract it.',
+        'mac.2': 'Move <code>Top Goal.app</code> into your <strong>Applications</strong> folder.',
+        'mac.3': 'Launch the app.',
+        'mac.warn': '⚠️ If macOS says the developer can’t be verified, open <strong>System Settings → Privacy &amp; Security</strong>, click <strong>Open Anyway</strong> near the bottom, then launch again.',
+        'legal.eyebrow': 'Legal', 'legal.title': 'Copyright · Licenses · Disclaimer',
+        'l1.t': 'Copyright', 'l1.d': 'All original content in Top Goal, including story, characters, artwork and code, is © humnanbg studio. The game is free to download and play; redistribution, modification or commercial use without permission is prohibited.',
+        'l2.t': 'Music & asset licenses', 'l2.d': 'Background music was created with Suno on a Pro plan and is used under that plan’s commercial-use rights. Some graphics and sound effects are CC0 (public domain) assets; sources are listed in the in-game credits.',
+        'l3.t': 'Disclaimer', 'l3.d': 'This game is a work of fiction. All characters, organizations, places and events are fictional, and any resemblance to real ones is coincidental. It is not intended to demean any person, group or place, or to depict real events.',
+        'footer.free': 'Free indie game · PC / Mac'
+      }
+    };
+
+    const html = document.documentElement;
+
+    function setLang(lang) {
+      const dict = I18N[lang];
+      html.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const v = dict[el.dataset.i18n];
+        if (v !== undefined) el.innerHTML = v;
+      });
+      document.querySelectorAll('.lang button').forEach(b =>
+        b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+      // Download buttons: show "coming soon" until URLs are set
+      [['dl-win', CONFIG.downloadWin], ['dl-mac', CONFIG.downloadMac]].forEach(([id, url]) => {
+        const a = document.getElementById(id);
+        if (url) { a.href = url; a.removeAttribute('aria-disabled'); }
+        else { a.setAttribute('aria-disabled', 'true'); a.querySelector('small').textContent = dict['hero.soon']; }
+      });
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+    }
+
+    document.querySelectorAll('.lang button').forEach(b =>
+      b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+    let saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    setLang(I18N[saved] ? saved : (navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en');
+
+    // Trailer
+    if (CONFIG.trailerYouTubeId) {
+      document.getElementById('trailer').innerHTML =
+        '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(CONFIG.trailerYouTubeId) +
+        '" title="Top Goal trailer" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    }
+
+    // Screenshots: show a numbered placeholder until the image file exists
+    document.querySelectorAll('.shot img').forEach((img, i) => {
+      const fallback = () => {
+        img.replaceWith(Object.assign(document.createElement('div'), {
+          className: 'placeholder',
+          innerHTML: '<div><b>' + String(i + 1).padStart(2, '0') + '</b>SCREENSHOT</div>'
+        }));
+      };
+      if (img.complete && img.naturalWidth === 0) fallback();
+      else img.addEventListener('error', fallback);
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
