@@ -4,15 +4,18 @@
 const CONFIG = {
   downloads: {
     win: {
-      ko: 'https://drive.google.com/file/d/1I6xvZXcZflD9YUmJwgM4apQSY2k2_rXu/view?usp=drive_link',
-      en: 'https://drive.google.com/file/d/1GIWZ-iRbwmgPQE5hgAxqHzile24VgYAw/view?usp=drive_link'
+      ko: 'https://drive.google.com/file/d/1Qw72RGt2gxG4fmfI6TdMe5U1BnAzlJgL/view?usp=drive_link',
+      en: 'https://drive.google.com/file/d/1mvjt88Ix3ZJmZO9H3ddr_AzlX0kVAXqM/view?usp=drive_link'
     },
     mac: {
-      ko: 'https://drive.google.com/file/d/10k29a6BsiIYhRPTwPgjZV7_0HlegFYjF/view?usp=drive_link',
-      en: 'https://drive.google.com/file/d/1XLUNEi5mZYdgRFssg07gDQF-W0Vmuofx/view?usp=drive_link'
+      ko: 'https://drive.google.com/file/d/1_ar0E_-bROEUL5wDoP1vf5JIfmsIQfoH/view?usp=drive_link',
+      en: 'https://drive.google.com/file/d/13bdH2LWuRiDT3eepyheMNnqEuGHD7se7/view?usp=drive_link'
     }
   },
-  trailerYouTubeId: 'ukrT1ciz8MY'
+  trailers: {
+    ko: 'https://youtu.be/GwQO9y3iRtM?si=JNkV48Lt3LqO5SFJ',
+    en: 'https://youtu.be/0DkajkPeJTs?si=0vw9PeWblAMX9t8W'
+  }
 };
 
 // New owner, neutral tenant support. Values from CapitalBook.Sign / CollectRent.
@@ -156,17 +159,16 @@ document.addEventListener('keydown', e => {
   }
 });
 
-// YouTube is only contacted when a visitor opens the existing trailer.
-const watchURL = 'https://www.youtube.com/watch?v=' + encodeURIComponent(CONFIG.trailerYouTubeId);
-$('[data-film]').href = $('.outside', trailer).href = watchURL;
+// YouTube is only contacted when a visitor opens the trailer.
 function openFilm() {
   if (trailer.open) return;
   const frame = document.createElement('iframe');
-  frame.title = text('TOP GOAL 데모 트레일러', 'TOP GOAL demo trailer');
+  frame.title = text('TOP GOAL 트레일러', 'TOP GOAL trailer');
   frame.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture';
   frame.allowFullscreen = true;
   frame.referrerPolicy = 'strict-origin-when-cross-origin';
-  frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(CONFIG.trailerYouTubeId);
+  const videoId = new URL(CONFIG.trailers[root.lang]).pathname.slice(1);
+  frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId);
   $('.frame', trailer).replaceChildren(frame);
   trailer.showModal();
 }
@@ -220,6 +222,7 @@ function setLanguage(lang, save = false) {
     'A 77-year-old with a pension and political ambitions. Explore Bell Street in a single-player open-world black comedy. Free demo for Windows and Mac.'
   );
   for (const b of $$('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+  $('[data-film]').href = $('.outside', trailer).href = CONFIG.trailers[lang];
   for (const link of $$('[data-os]')) link.href = CONFIG.downloads[link.dataset.os][lang];
   for (const photo of $$('.scene img')) {
     photo.alt = photo.dataset[lang];

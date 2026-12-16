@@ -16,7 +16,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ## 공개 데모와 개발판
 
 - `index.html`의 `#gallery`와 `#notice`는 개발판 자료다. `#install`은 공개 데모로 연결된다. 배포 빌드와 개발판의 차이를 각 구역에서 안내한다.
-- 새 영상을 공개할 때는 `site.js`의 `CONFIG.trailerYouTubeId`와 `index.html`의 `[data-film]`, `#trailer .outside`에 적힌 예비 주소를 함께 바꾼다. 영상 제목, 다운로드 문구, 베타 FAQ, 공지도 두 언어에서 함께 점검한다. 플레이어는 트레일러를 열 때만 생성되며 닫으면 제거된다.
+- 새 영상을 공개할 때는 `site.js`의 `CONFIG.trailers`에 언어별 `https://youtu.be/영상ID` 공유 주소를 넣는다. `index.html`의 `[data-film]`과 `#trailer .outside`에도 한국어 기본 주소를 넣는다. 영상 제목, 다운로드 문구, 베타 FAQ, 공지도 두 언어에서 함께 점검한다. 플레이어는 트레일러를 열 때만 생성되며 닫으면 제거된다.
 - 데모가 바뀌면 `CONFIG.downloads`의 Windows와 Mac 주소를 언어별로 갱신한다. 스크립트가 꺼진 경우를 위해 `index.html`의 `#dl-win`, `#dl-mac` 한국어 기본 주소도 맞춘다. 공개 전에 로그인하지 않은 창에서 네 파일의 접근 권한과 OS별 설치 파일명을 확인한다.
 
 ## 화면과 자료 관리
