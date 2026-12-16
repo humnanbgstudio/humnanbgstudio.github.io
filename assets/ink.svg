@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240">
+<filter id="speckle"><feTurbulence baseFrequency=".38" type="fractalNoise" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.04 0 0 0 0 0.11 0 0 0 0 0.1 0 5 0 0 -3.1"/></filter><rect filter="url(#speckle)" width="100%" height="100%" opacity=".85"/>
+</svg>
